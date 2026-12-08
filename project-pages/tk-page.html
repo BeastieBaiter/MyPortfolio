@@ -1,30 +1,10 @@
-<!-- 
-  IMPORTANT! 
-  
-  Keep this file unchanged to use as a template for all future project pages. 
-
-  For every new project you add to your portfolio, make a copy of this file in the
-  'project-pages' folder with a name related to the project.
--->
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <!-- 
-      TODO
-
-      Upload your Unemployable (or whatever photo you like) to the assets/images folder
-      and change the name of the image below to match the uploaded one
-
-      Change the title in the <title> tag to whatever you would like the title of your portfolio to be
-
-      This should be the same across all pages.
-     -->
     <link href="../assets/images/profile-2-icon.png" rel="icon"/>
-    <title>João Pedro Pamplona</title>
-    <meta content="A portfolio template for the Unemployables community." name="description">
+    <title>Tavern Keeper: Quest &amp; Cooking Systems | João Pedro Pamplona</title>
+    <meta content="A casual tavern management game. João Pedro Pamplona was Project Lead and Game Director and designed the cooking system and the quest success-chance model." name="description">
     <meta content="width=device-width, initial-scale=1" name="viewport"/>
 
     <link href="../css/layout.css" rel="stylesheet">
@@ -37,9 +17,7 @@
 <!-- NAVBAR -->
 <div class="navbar">
     <a class="nav-title-link" href="../index.html">
-        <!-- TODO - Change the "Portfolio Title" to whatever you want displayed in the top left -->
         <span class="nav-title">João Pedro Pamplona - Game Developer Portfolio</span>
-        <!-- TODO - Change the email after 'mailto:' to your email address for contact -->
         <a class="button" id="email-link">
             <span class="button-text">Contact Me</span>
         </a>
@@ -51,13 +29,6 @@
 
     <!-- PROJECT HEADER -->
     <div id="project-header">
-        <!-- 
-          TODO
-
-          - Change the 'main-title' text to the name of your project
-          - Change the 'body-text' text to a short and sweet description of your project (maybe the same as the one on the project card)
-          - Change "desktop.jpeg" to the image filename you uploaded in the assets/images folder.
-        -->
         <div class="main-title">Tavern Keeper</div>
         <div class="body-text">Casual management game where you take the role of a tavern
             keeper, serving and forging relationships with adventurers and patrons alike, while guiding them through
@@ -67,21 +38,16 @@
     </div>
 
     <!-- PROJECT DETAILS -->
-    <!-- 
-      TODO
-
-      - Change the 'subheader-text' to whatever header you want for project details
-      - Add paragraphs using the <div class="body-text"></div> elements in the "project-details-content"
-    -->
     <div id="project-details">
         <div class="subheader-text">Project Details / Background</div>
+        <div class="body-text project-card-text"><b>Status:</b> Shelved</div>
         <div class="body-text project-card-text"><b>Company:</b> <a href="https://barkingbeaglestudios.com/">Barking
             Beagle Studios</a></div>
         <div class="body-text project-card-text"><b>Platforms:</b> PC</div>
-        <div class="body-text"><b>Accolades:</b> Select by <a href="https://apvp.pt/">APVP</a> for Game Mentorship
+        <div class="body-text"><b>Accolades:</b> Selected by <a href="https://apvp.pt/">APVP</a> for Game Mentorship
             with <a href="https://dellaroc.ca/">Jason Della Rocca</a>.</div>
         <div class="body-text project-card-text"><b>Team Size:</b> 5</div>
-        <div class="body-text project-card-text"><b>Project Lenght:</b> ~5 months</div>
+        <div class="body-text project-card-text"><b>Project Length:</b> ~5 months</div>
         <div class="body-text project-card-text"><b>Key Responsibilities:</b> Project Lead, Game Director, Quest
             and Gameplay Designer and Programmer
         </div>
@@ -93,7 +59,7 @@
     </div>
 
     <div id="summary-of-responsibilities">
-        <div class="subheader-text">Summary Responsibilities</div>
+        <div class="subheader-text">Summary of Responsibilities</div>
         <div class="project-details-content">
             <div class="body-text">
                 <p>
@@ -118,12 +84,11 @@
                 <p>
                     The <strong>Cooking System</strong> is built around a multi-layered ingredient property
                     framework. Every ingredient carries up to three properties: a Flavor Profile, a Rarity
-                    tier, and a Buff Type. And the player's task is to combine ingredients in ways that
+                    tier, and a Buff Type. The player's task is to combine ingredients in ways that
                     satisfy customer requests and improve adventurers' chances of success on quests. 
                     I also designed a Cooking Skill Tree that allows
                     players to specialise into cuisine masteries such as Master Baker, Grill Guru, Spice
-                    Connoisseur, and Regional Specialist, each offering passive and active abilities that would've
-                    rewarded focused playstyles.
+                    Connoisseur, and Regional Specialist, each offering passive and active abilities designed to reward focused playstyles.
                 </p>
             </div>
                 <div class="video-container">
@@ -148,9 +113,7 @@
                     starting from the base difficulty chance, modified by character type preference, further
                     adjusted by relationship affinity in narrative quests, and finally shaped by the meal
                     buffs the player prepared. Outcomes range from clean successes with potential bonus
-                    rewards above 100% preparation to failures that carry consequences, injuries, resource
-                    loss, and damaged relationships. Designed to make preparation feel genuinely meaningful
-                    rather than optional.
+                    rewards above 100% preparation to failures that carry consequences: injuries, resource loss, and damaged relationships. All of it is designed to make preparation feel genuinely meaningful rather than optional.
                 </p>
                 <p>
                     On the programming side, I implemented the data management scripts and some of the
@@ -174,39 +137,15 @@
             </div>
             <div style="align-self: center; width: 50%;">
                 <img class="gallery-image" src="../assets/images/tk/Dictionary%20-%20Editor.jpg" alt="Tavern Keeper - Serializable Dictionary Editor">
-                <span class="image-caption">In Unity editor screenshot of the Serializable Dictionary</span>
+                <span class="image-caption">Unity Editor screenshot of the Serializable Dictionary</span>
             </div>
         </div>
     </div>
 
     <!-- IMAGE GALLERY -->
     <div id="project-gallery">
-        <!-- TODO - Change the 'subheader-text' to whatever you want the Gallery section header to say -->
         <div class="subheader-text">Image Gallery</div>
         <div class="skills-container">
-            <!-- 
-              TODO
-
-              This is where the images in the gallery live. Here's a simple gallery image for you to copy:
-
-              Full Width Image:
-
-                <div class="gallery-image-container">
-                  <img src="../assets/images/IMAGE_NAME" class="gallery-image">
-                  <span class="image-caption">IMAGE_CAPTION</span>
-                </div>
-
-              Half Width Image: 
-
-                <div class="gallery-image-container half-width">
-                  <img src="../assets/images/IMAGE_NAME" class="gallery-image">
-                  <span class="image-caption">IMAGE_CAPTION</span>
-                </div>
-
-              - To add an image to the this area, copy one of the above, paste it below this comment, and change the following:
-                  - IMAGE_NAME: the name of the image file in assets/images
-                  - IMAGE_CAPTION: to the caption of the image
-            -->
             <div class="gallery-image-container">
                 <img class="gallery-image" src="../assets/images/tk/TK-Quest.png" alt="Tavern Keeper - Quest System">
                 <span class="image-caption">In-game screenshot of the quest system.</span>
@@ -229,17 +168,9 @@
 
 <!-- FOOTER -->
 <div id="footer">
-    <!-- 
-      TODO - Change href to your Instagram account (can also delete entire "a" element if no Instagram) 
-
-      This should be the same across all pages.
-    -->
     <a id="footer-itch-link" class="icon-link">
         <img src="../assets/icons/itchio-textless-black.svg" class="footer-icon" alt=""/>
     </a>
-    <!--<a id="footer-instagram-link" class="icon-link" target="_blank" href="https://instagram.com/beastiebaiter?igshid=MzNlNGNkZWQ4Mg==">
-      <image src="../assets/icons/instagram.svg" class="footer-icon"/>
-    </a>-->
     <a id="footer-twitter-link" class="icon-link">
         <img src="../assets/icons/twitter.svg" class="footer-icon" alt=""/>
     </a>
