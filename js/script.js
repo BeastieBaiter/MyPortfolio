@@ -1,11 +1,13 @@
 if (document.getElementById('my-work-link')) {
-    document.getElementById('my-work-link').addEventListener('click', () => {
+    document.getElementById('my-work-link').addEventListener('click', event => {
+        event.preventDefault();
         document.getElementById('my-work-section').scrollIntoView({behavior: "smooth"})
     })
 }
 
 if (document.getElementById('my-skills-link')) {
-    document.getElementById('my-skills-link').addEventListener('click', () => {
+    document.getElementById('my-skills-link').addEventListener('click', event => {
+        event.preventDefault();
         document.getElementById('my-skills-section').scrollIntoView({behavior: "smooth"})
     })
 }
@@ -28,29 +30,34 @@ document.addEventListener("DOMContentLoaded", () => {
 // Filter functionality
 const filterButtons = document.querySelectorAll('.filter-button');
 const projectCards = document.querySelectorAll('.project-page-card');
+const projectSections = document.querySelectorAll('.project-section');
+const knownFilters = new Set(Array.from(filterButtons, button => button.dataset.filter));
+knownFilters.delete('all');
 let activeFilters = new Set();
+
+// Links shared before the filters were merged still use these values
+const OLD_FILTERS = new Map([
+    ['game-programming', 'programming'],
+    ['systems-programming', 'programming'],
+    ['ui-programming', 'programming'],
+    ['lead-programmer', 'programming'],
+    ['project-lead', 'production'],
+    ['game-director', 'production'],
+    ['producing', 'production'],
+    ['project-management', 'production'],
+    ['level-design', 'game-design']
+]);
 
 // Initialize filters from URL on page load
 function initializeFromURL() {
-    const urlParams = new URLSearchParams(window.location.search);
-    const filtersParam = urlParams.get('filters');
+    const filtersParam = new URLSearchParams(window.location.search).get('filters') || '';
 
-    if (filtersParam) {
-        const filters = filtersParam.split(',');
-        filters.forEach(filter => {
-            activeFilters.add(filter);
-            const button = document.querySelector(`[data-filter="${filter}"]`);
-            if (button) {
-                button.classList.add('active');
-            }
-        });
-
-        // Remove "All" active state if filters are present
-        if (activeFilters.size > 0) {
-            document.querySelector('.all-button').classList.remove('active');
-            filterProjects();
-        }
-    }
+    activeFilters = new Set(
+        filtersParam.split(',')
+            .map(filter => OLD_FILTERS.get(filter) || filter)
+            .filter(filter => knownFilters.has(filter))
+    );
+    applyFilters();
 }
 
 // Update URL when filters change
@@ -66,66 +73,49 @@ function updateURL() {
     window.history.pushState({}, '', url);
 }
 
-filterButtons.forEach(button => {
-    button.addEventListener('click', () => {
+function applyFilters() {
+    const showAll = activeFilters.size === 0;
+
+    filterButtons.forEach(button => {
         const filter = button.dataset.filter;
-
-        // Handle "All" button
-        if (filter === 'all') {
-            activeFilters.clear();
-            filterButtons.forEach(btn => btn.classList.remove('active'));
-            button.classList.add('active');
-            showAllProjects();
-            updateURL();
-            return;
-        }
-
-        // Remove "All" active state
-        document.querySelector('.all-button').classList.remove('active');
-
-        // Toggle filter
-        if (activeFilters.has(filter)) {
-            activeFilters.delete(filter);
-            button.classList.remove('active');
-        } else {
-            activeFilters.add(filter);
-            button.classList.add('active');
-        }
-
-        // If no filters selected, show all and activate "All" button
-        if (activeFilters.size === 0) {
-            document.querySelector('.all-button').classList.add('active');
-            showAllProjects();
-            updateURL();
-            return;
-        }
-
-        // Filter projects and update URL
-        filterProjects();
-        updateURL();
+        const pressed = filter === 'all' ? showAll : activeFilters.has(filter);
+        button.classList.toggle('active', pressed);
+        button.setAttribute('aria-pressed', String(pressed));
     });
-});
 
-function showAllProjects() {
+    // Show a card if it has ANY of the active filters
     projectCards.forEach(card => {
-        card.classList.remove('hidden');
+        const matches = showAll || card.dataset.tags.split(',').some(tag => activeFilters.has(tag));
+        card.classList.toggle('hidden', !matches);
+    });
+
+    // Hide a section, heading included, when none of its cards match
+    projectSections.forEach(section => {
+        section.hidden = !section.querySelector('.project-page-card:not(.hidden)');
     });
 }
 
-function filterProjects() {
-    projectCards.forEach(card => {
-        const cardTags = card.dataset.tags.split(',');
+// Only the home page has filter buttons; other pages also load this script
+if (filterButtons.length > 0) {
+    filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const filter = button.dataset.filter;
 
-        // Show card if it has ANY of the active filters
-        const hasMatchingTag = cardTags.some(tag => activeFilters.has(tag));
+            if (filter === 'all') {
+                activeFilters.clear();
+            } else if (activeFilters.has(filter)) {
+                activeFilters.delete(filter);
+            } else {
+                activeFilters.add(filter);
+            }
 
-        if (hasMatchingTag) {
-            card.classList.remove('hidden');
-        } else {
-            card.classList.add('hidden');
-        }
+            applyFilters();
+            updateURL();
+        });
     });
-}
 
-// Initialize filters from URL on page load
-initializeFromURL();
+    // Back and forward buttons
+    window.addEventListener('popstate', initializeFromURL);
+
+    initializeFromURL();
+}

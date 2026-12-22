@@ -1,0 +1,321 @@
+/* Home page only (index.html). Loaded after layout.css, typography.css and utilities.css,
+   which the project pages share. */
+
+/* Page layout */
+
+#main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 104px 48px 24px;
+    gap: 72px;
+}
+
+#main-content h1,
+#main-content h2,
+#main-content h3,
+#main-content p {
+    margin: 0;
+}
+
+#main-content a:not(.button):visited {
+    color: #a48bef;
+}
+
+a:focus-visible,
+.filter-button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+#main-content .section-heading {
+    font-size: 24px;
+}
+
+#my-work-section,
+#my-skills-section {
+    scroll-margin-top: 80px;
+}
+
+/* Header */
+
+.hero {
+    display: grid;
+    grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+    grid-template-areas:
+        "portrait heading"
+        "portrait body";
+    grid-template-rows: auto 1fr;
+    gap: 20px 48px;
+}
+
+.hero-heading {
+    grid-area: heading;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.hero-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: #8f72e8;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 3.6vw, 44px);
+    line-height: 1.15;
+    text-wrap: balance;
+}
+
+.hero-portrait {
+    grid-area: portrait;
+    align-self: center;
+    width: 100%;
+    height: auto;
+    border: 1px solid #332842;
+    border-radius: 12px;
+}
+
+.hero-body {
+    grid-area: body;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+#main-content .hero-contact {
+    padding-left: 12px;
+    border-left: 3px solid #8f72e8;
+    font-weight: 700;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+/* Gameplay video */
+
+.video-slot {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 960px;
+    align-self: center;
+}
+
+.video-frame {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #1a1d29;
+    border: 1px solid #332842;
+    border-radius: 12px;
+}
+
+.video-frame iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* Filters */
+
+.filter-button {
+    font-family: inherit;
+}
+
+/* Project sections */
+
+.project-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.project-section + .project-section {
+    margin-top: 40px;
+}
+
+.project-section[hidden] {
+    display: none;
+}
+
+.project-section[hidden] + .project-section {
+    margin-top: 0;
+}
+
+.project-section .project-page-card {
+    max-width: none;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.card-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* These two covers carry their title to the edges, so show them whole on their own background */
+.card-cover-pigeon {
+    object-fit: contain;
+    background: #060606;
+}
+
+.card-cover-dnd {
+    object-fit: contain;
+    background: #c9102f;
+}
+
+/* The shared card styles clamp text to four lines; the home page shows it all */
+#main-content .project-card-text {
+    display: block;
+    overflow: visible;
+    -webkit-line-clamp: unset;
+}
+
+/* Selected projects */
+
+.selected-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.selected-list .project-page-card {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: start;
+    gap: 28px;
+}
+
+.selected-list .project-card-text-container {
+    gap: 12px;
+    line-height: 1.5;
+}
+
+.selected-list .project-title {
+    font-size: 28px;
+}
+
+.work-list {
+    margin: 6px 0 0;
+    padding-left: 20px;
+}
+
+.work-list li + li {
+    margin-top: 4px;
+}
+
+.work-list li::marker {
+    color: #8f72e8;
+}
+
+.card-facts {
+    font-size: 14px;
+    color: #b9bbc6;
+}
+
+/* More projects */
+
+.more-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: 24px 16px;
+}
+
+.more-grid .project-page-card > .button {
+    margin-top: auto;
+}
+
+/* Filtered-out cards. Stronger than the card layouts above. */
+#main-content .project-page-card.hidden {
+    display: none;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .selected-list .project-page-card {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+}
+
+@media (max-width: 800px) {
+    #main-content {
+        padding: 96px 32px 16px;
+    }
+
+    .hero {
+        grid-template-columns: 220px minmax(0, 1fr);
+        column-gap: 28px;
+    }
+
+    .hero-portrait {
+        align-self: start;
+    }
+}
+
+@media (max-width: 700px) {
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "heading"
+            "portrait"
+            "body";
+    }
+
+    .hero-portrait {
+        width: 144px;
+        height: 144px;
+        border-radius: 50%;
+        object-fit: cover;
+        object-position: 50% 30%;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        gap: 8px;
+        padding: 10px 12px;
+    }
+
+    .nav-title {
+        font-size: 17px;
+    }
+
+    #email-link {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    #main-content {
+        padding: 88px 20px 8px;
+        gap: 56px;
+    }
+
+    .filter-container {
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .filter-button {
+        padding: 8px 12px;
+    }
+
+    .selected-list .project-page-card,
+    .more-grid .project-page-card {
+        padding: 16px;
+    }
+}
